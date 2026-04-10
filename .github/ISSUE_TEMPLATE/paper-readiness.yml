@@ -1,0 +1,92 @@
+name: Paper Readiness Checklist
+description: Final checklist before making repository public or submitting a paper
+title: "[PAPER] Readiness check"
+labels: ["paper", "review"]
+body:
+  - type: checkboxes
+    id: research
+    attributes:
+      label: Research Question & Contribution
+      options:
+        - label: Research question is clearly stated
+        - label: Contribution is explicit and limited in scope
+        - label: Novelty is distinguishable from baselines
+
+  - type: checkboxes
+    id: experiments
+    attributes:
+      label: Experimental Design
+      options:
+        - label: Baseline experiment exists
+        - label: At least one meaningful comparison exists
+        - label: Experiments are consistent across runs
+        - label: All experiments are logged as issues
+
+  - type: checkboxes
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      options:
+        - label: Experiments are config-driven
+        - label: Random seeds are controlled
+        - label: Code runs on a clean machine
+        - label: Dockerfile builds successfully
+
+  - type: checkboxes
+    id: evaluation
+    attributes:
+      label: Evaluation & Metrics
+      options:
+        - label: Metrics are clearly defined
+        - label: Metrics match the research question
+        - label: No cherry-picked results
+        - label: Limitations are acknowledged
+
+  - type: checkboxes
+    id: results
+    attributes:
+      label: Results Quality
+      options:
+        - label: Tables are clean and readable
+        - label: Figures are self-explanatory
+        - label: Results are meaningful
+        - label: Negative results documented if relevant
+
+  - type: checkboxes
+    id: code
+    attributes:
+      label: Code Quality
+      options:
+        - label: Repository follows official template
+        - label: No dead or unused code
+        - label: Clear separation from ai-dss-core
+        - label: README explains how to run experiments
+
+  - type: checkboxes
+    id: writing
+    attributes:
+      label: Writing Readiness
+      options:
+        - label: Paper outline exists
+        - label: Methods map directly to code
+        - label: Results map to experiment issues
+        - label: Related work is scoped
+
+  - type: checkboxes
+    id: ethics
+    attributes:
+      label: Ethical & Practical Considerations
+      options:
+        - label: No sensitive data exposed
+        - label: Deployment assumptions stated
+        - label: Failure cases discussed
+        - label: Overclaims avoided
+
+  - type: checkboxes
+    id: supervisor
+    attributes:
+      label: Supervisor Approval
+      options:
+        - label: Supervisor reviewed results
+        - label: Repository approved to go public
+        - label: Target venue identified

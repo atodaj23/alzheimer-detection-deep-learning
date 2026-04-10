@@ -1,0 +1,103 @@
+name: Experiment Log
+description: Log a new experiment in a structured, reproducible way
+title: "[EXP] exp_XX – Short description"
+labels: ["experiment"]
+body:
+  - type: input
+    id: experiment_id
+    attributes:
+      label: Experiment ID
+      description: Use exp_XX format
+      placeholder: exp_01
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What is being tested? What hypothesis does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Configuration
+      description: |
+        Model, prompt strategy, retriever, dataset/scenario, random seed.
+        Reference config files if applicable.
+      placeholder: |
+        Model:
+        Prompt:
+        Retriever:
+        Dataset:
+        Seed:
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Describe pipeline and differences from previous experiments.
+    validations:
+      required: true
+
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Metrics Used
+      description: List metrics used (as defined in ai-dss-core).
+      placeholder: Accuracy, Consistency, Latency
+    validations:
+      required: true
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Summarize quantitative results. Point to tables if needed.
+      placeholder: |
+        Accuracy:
+        Consistency:
+        Latency:
+    validations:
+      required: true
+
+  - type: textarea
+    id: observations
+    attributes:
+      label: Observations
+      description: Key findings, surprises, failure modes.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decision
+      options:
+        - Keep
+        - Modify
+        - Discard
+        - Use for paper
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: paper_relation
+    attributes:
+      label: Relation to Paper
+      options:
+        - label: Included in paper
+        - label: Used for ablation
+        - label: Background only

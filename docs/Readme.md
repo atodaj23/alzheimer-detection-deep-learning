@@ -1,37 +1,70 @@
-This document explains how to use the docs/ folder.
-Suggested files are given below. Feel free to add new definitions.
+# Project Documentation
+
+This folder contains all the main documentation for the Early Alzheimer’s Disease Detection project.  
+It keeps the work organized and tracks the full development process from idea to final results.
+
+---
+
+## proposal.md
+This file describes the initial idea of the project, including:
+- Problem definition  
+- Objectives  
+- Scope of the project  
+- Expected outcomes  
+
+---
+
+## requirements.md
+This file defines the system requirements:
+- Functional requirements  
+- Non-functional requirements  
+- Use cases and system behavior  
+
+---
+
+## design.md
+This file explains the system design:
+- Architecture of the system  
+- Technologies used (Python, PyTorch, etc.)  
+- Data handling and structure  
+
+---
+
+## experiment-log.md
+This file is used to track all experiments in the project.
+
+It includes:
+- preprocessing experiments  
+- model training experiments  
+- augmentation experiments  
+- evaluation results  
 
 
-## docs/
-proposal.md
-Problem definition
-Objectives
-Scope
-Expected outcome
-requirements.md
-Functional requirements
-Non-functional requirements
-Use cases
-design.md
-Architecture diagram
-Technologies
-Database design
-weekly-reports/
+---
 
-Each file:
-```
-## Week X
+## weekly-reports/
 
-### What I did
--
+This folder contains weekly progress reports of the project.
 
-### Problems faced
--
+Each report follows this structure:
 
-### Plan for next week
--
+### Week X
 
-```
+#### What I did
+- Summary of completed tasks during the week
+
+#### Problems faced
+- Issues or challenges encountered
+
+#### Plan for next week
+- Tasks planned for the upcoming week  
+
+---
 
 ## final-report.md
-Full thesis-like structure
+This is the final thesis document that summarizes the entire project:
+- Introduction  
+- Methodology  
+- Experiments  
+- Results  
+- Conclusion  

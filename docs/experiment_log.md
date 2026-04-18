@@ -3,66 +3,59 @@
 This document is the **single source of truth** for all experiments conducted
 in this project.
 
-If an experiment is not logged here, it does not exist.
-
-This document prevents `we forgot how we got this number` and protects you during reviewer questions.
-
 ---
 
 ## Experiment Index
 
 | ID | Date | Description | Status | Related Code |
 |----|------|-------------|--------|--------------|
-| exp_01 | YYYY-MM-DD | Baseline LLM (no retrieval) | completed | exp_01_baseline.py |
-| exp_02 | YYYY-MM-DD | RAG with FAISS | running | exp_02_rag_faiss.py |
+| exp_01 | 2026-04-18 | Dataset loading and preprocessing validation | completed | src/preprocessing.py, src/train.py, tests/test_preprocessing.py |
+
 
 ---
 
-## Experiment Template
-
-### Experiment ID
-`exp_XX`
+## Experiment ID
+`exp_01`
 
 ### Date
-YYYY-MM-DD
+2026-04-18
 
 ### Objective
-What is being tested?  
-What hypothesis does this experiment address?
+Verify that MRI dataset is correctly loaded and preprocessed using PyTorch DataLoader.
+
+This experiment tests whether:
+- Images are correctly resized to 224×224
+- Images are correctly converted to 3-channel tensors
+- Data pipeline works without errors before model training
 
 ---
 
 ### Configuration
-- Model:  
-- Prompt strategy:  
-- Retriever (if any):  
-- Dataset / Scenario:  
-- Random seed:  
+- Model: None (preprocessing only)
+- Dataset / Scenario: Alzheimer MRI OriginalDataset (Kaggle)
+- Random seed: Not applied (not required for preprocessing test)
 
 Config file used:
-```
-configs/experiment.yaml
-```
+N/A (preprocessing-only experiment)
 
 ---
 
 ### Method
-Brief, technical description of:
-- Pipeline
-- Changes from previous experiments
-- What makes this experiment different
-
-No prose. Be precise.
+- Load dataset using `torchvision.datasets.ImageFolder`
+- Apply preprocessing pipeline:
+  - Grayscale conversion (3 channels)
+  - Resize to 224×224
+  - Tensor conversion
+  - Normalization
+- Create DataLoader with batch size 32
+- Extract one batch and inspect tensor shape
+- Run unit test to validate output dimensions
 
 ---
 
 ### Metrics Used
-- Accuracy:
-- Consistency:
-- Latency:
-- Other (specify):
-
-Reference metric definitions from `ai-dss-core`.
+- Data shape correctness (qualitative validation)
+- Pipeline execution success (no runtime errors)
 
 ---
 
@@ -71,37 +64,30 @@ Summary of quantitative results.
 
 | Metric | Value |
 |------|-------|
-| Accuracy | |
-| Consistency | |
-| Latency (ms) | |
+| Image Shape | torch.Size([32, 3, 224, 224]) |
+| Label Shape | torch.Size([32]) |
+| Errors | None |
 
 Raw outputs saved in:
-```
-
-results/tables/
-
-```
+N/A (no files generated in exp_01)
 
 ---
 
 ### Observations
-Key observations:
-- Expected behavior?
-- Surprises?
-- Failure modes?
+- Dataset loads correctly using ImageFolder
+- Preprocessing successfully converts images to 3-channel tensors
+- Batch loading works as expected
+- No data corruption or format issues detected
 
 ---
 
 ### Decision
-What do we do next?
-- Keep
-- Modify
-- Discard
-- Use for paper
+- Keep preprocessing pipeline as final for baseline experiments
+- Proceed to model training (exp_02)
 
 ---
 
 ### Relation to Paper
 - [ ] Included in paper
 - [ ] Used for ablation
-- [ ] Background only
+- [x] Background only

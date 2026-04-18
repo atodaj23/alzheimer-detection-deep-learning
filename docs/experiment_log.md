@@ -9,7 +9,7 @@ in this project.
 
 | ID | Date | Description | Status | Related Code |
 |----|------|-------------|--------|--------------|
-| exp_01 | 2026-04-18 | Dataset loading and preprocessing validation | completed | src/preprocessing.py, src/train.py, tests/test_preprocessing.py |
+| exp_01 | 18-04-2026 | Dataset loading and preprocessing validation | completed | src/preprocessing.py, src/train.py, tests/test_preprocessing.py |
 
 
 ---
@@ -18,7 +18,7 @@ in this project.
 `exp_01`
 
 ### Date
-2026-04-18
+18-04-2026
 
 ### Objective
 Verify that MRI dataset is correctly loaded and preprocessed using PyTorch DataLoader.

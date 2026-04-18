@@ -1,8 +1,5 @@
-# src/preprocessing.py
-
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
-
 
 def get_dataloader(path):
     transform = transforms.Compose([

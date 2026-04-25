@@ -18,7 +18,7 @@ in this project.
 `exp_01`
 
 ### Date
-2016-04-18
+2026-04-18
 
 ### Objective
 Verify that MRI dataset is correctly loaded and preprocessed using PyTorch DataLoader.

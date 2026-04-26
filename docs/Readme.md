@@ -30,15 +30,14 @@ This file explains the system design:
 
 ---
 
-## experiment-log.md
-This file is used to track all experiments in the project.
+## experiment_log
+This folder is used to track all experiments in the project.
 
-It includes:
+It includes files for each experiment:
 - preprocessing experiments  
 - model training experiments  
 - augmentation experiments  
 - evaluation results  
-
 
 ---
 

@@ -1,6 +1,7 @@
 from torchvision import datasets, transforms
-from torch.utils.data import DataLoader, random_split
+from torch.utils.data import DataLoader, random_split, Subset
 import torch
+from collections import defaultdict
 
 
 def get_transform():
@@ -15,7 +16,21 @@ def get_transform():
     ])
 
 
-def get_dataloaders(path, batch_size=32, train_split=0.8):
+def create_balanced_subset(dataset, samples_per_class=1000):
+    class_indices = defaultdict(list)
+
+    for index, (_, label) in enumerate(dataset.samples):
+        class_indices[label].append(index)
+
+    selected_indices = []
+
+    for label, indices in class_indices.items():
+        selected_indices.extend(indices[:samples_per_class])
+
+    return Subset(dataset, selected_indices)
+
+
+def get_dataloaders(path, batch_size=32, train_split=0.8, use_subset=False, samples_per_class=1000):
     transform = get_transform()
 
     full_dataset = datasets.ImageFolder(
@@ -23,11 +38,19 @@ def get_dataloaders(path, batch_size=32, train_split=0.8):
         transform=transform
     )
 
-    train_size = int(train_split * len(full_dataset))
-    val_size = len(full_dataset) - train_size
+    if use_subset:
+        dataset = create_balanced_subset(
+            full_dataset,
+            samples_per_class=samples_per_class
+        )
+    else:
+        dataset = full_dataset
+
+    train_size = int(train_split * len(dataset))
+    val_size = len(dataset) - train_size
 
     train_dataset, val_dataset = random_split(
-        full_dataset,
+        dataset,
         [train_size, val_size],
         generator=torch.Generator().manual_seed(42)
     )

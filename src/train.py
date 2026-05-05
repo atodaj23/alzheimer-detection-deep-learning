@@ -20,7 +20,7 @@ def calculate_class_weights(dataset, device):
 
 
 def train_model():
-    DATA_PATH = "data/OriginalDataset"
+    DATA_PATH = "data/AugmentedAlzheimerDataset"
 
     num_epochs = 5
     learning_rate = 0.001
@@ -32,13 +32,15 @@ def train_model():
     train_loader, val_loader, full_dataset = get_dataloaders(
         path=DATA_PATH,
         batch_size=batch_size,
-        train_split=0.8
+        train_split=0.8,
+        use_subset=True,
+        samples_per_class=3000
     )
 
     print("Class order:", full_dataset.class_to_idx)
 
     class_weights, class_counts = calculate_class_weights(full_dataset, device)
-    print("Class counts:", class_counts.tolist())
+    print("Full dataset class counts:", class_counts.tolist())
     print("Class weights:", class_weights.tolist())
 
     model = get_model(num_classes=4)
@@ -48,6 +50,7 @@ def train_model():
     optimizer = optim.Adam(model.fc.parameters(), lr=learning_rate)
 
     best_val_acc = 0.0
+    best_epoch = 0
 
     for epoch in range(num_epochs):
         model.train()
@@ -109,10 +112,12 @@ def train_model():
 
         if val_accuracy > best_val_acc:
             best_val_acc = val_accuracy
-            torch.save(model.state_dict(), "resnet50_original_dataset.pth")
-            print(f"Best model saved at epoch {epoch + 1}")
+            best_epoch = epoch + 1
+            torch.save(model.state_dict(), "resnet50_augmented_subset.pth")
+            print(f"Best model saved at epoch {best_epoch}")
 
     print(f"Training completed. Best validation accuracy: {best_val_acc:.2f}%")
+    print(f"Best epoch: {best_epoch}")
 
 
 if __name__ == "__main__":

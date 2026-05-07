@@ -33,8 +33,7 @@ def train_model():
         path=DATA_PATH,
         batch_size=batch_size,
         train_split=0.8,
-        use_subset=True,
-        samples_per_class=3000
+        use_subset=False
     )
 
     print("Class order:", full_dataset.class_to_idx)
@@ -46,7 +45,7 @@ def train_model():
     model = get_model(num_classes=4)
     model = model.to(device)
 
-    criterion = nn.CrossEntropyLoss(weight=class_weights)
+    criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.fc.parameters(), lr=learning_rate)
 
     best_val_acc = 0.0
@@ -113,7 +112,7 @@ def train_model():
         if val_accuracy > best_val_acc:
             best_val_acc = val_accuracy
             best_epoch = epoch + 1
-            torch.save(model.state_dict(), "resnet50_augmented_subset.pth")
+            torch.save(model.state_dict(), "resnet50_augmented_full.pth")
             print(f"Best model saved at epoch {best_epoch}")
 
     print(f"Training completed. Best validation accuracy: {best_val_acc:.2f}%")

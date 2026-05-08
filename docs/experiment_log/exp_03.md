@@ -93,16 +93,16 @@ resnet50_augmented_subset.pth
 
 ---
 
+### Version Control
+- Tag: `exp_03`
+
+---
+
 ### Decision
 - Keep as intermediate experiment for evaluating augmented data behavior
 - Use results to justify full augmented dataset training in exp_04
 - Proceed to training on full AugmentedAlzheimerDataset
 - Later compare exp_02, exp_03, and exp_04 results
-
----
-
-### Version Control
-- Tag: `exp_03`
 
 ---
 

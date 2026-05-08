@@ -8,10 +8,10 @@
 Train a baseline deep learning model on the Alzheimer MRI OriginalDataset and obtain a reliable validation result before using the augmented dataset.
 
 This experiment tests whether:
-- A pretrained CNN can learn meaningful MRI features from the original dataset  
-- The preprocessing pipeline from exp_01 can be extended for training experiments  
-- A train-validation split gives realistic performance estimates  
-- Class weighting helps reduce class imbalance effects  
+- A pretrained CNN can learn meaningful MRI features from the original dataset
+- The preprocessing pipeline from exp_01 can be extended for training experiments
+- A train-validation split gives realistic performance estimates
+- Class weighting helps reduce class imbalance effects
 
 ---
 
@@ -31,23 +31,20 @@ This experiment tests whether:
 - Learning Rate: 0.001
 - Loss Function: CrossEntropyLoss with class weights
 - Random Seed: 42
+- Hardware: CPU
 
 Config file used:
-N/A 
+N/A
 
 ---
 
 ### Method
 - Load OriginalDataset using ImageFolder
-- Use preprocessing pipeline from exp_01:
-- Extend preprocessing pipeline to include:
-  - train / validation split
-  - train_loader
-  - val_loader
+- Use preprocessing pipeline from exp_01
+- Compute class weights from dataset distribution to handle class imbalance
 - Load pretrained ResNet-50
 - Freeze pretrained backbone layers
 - Replace final fully connected layer for 4-class classification
-- Compute class weights from dataset distribution
 - Train model for 5 epochs
 - Evaluate validation performance after each epoch
 - Save best model checkpoint using highest validation accuracy
@@ -63,21 +60,18 @@ N/A
 ---
 
 ### Results
-Summary of quantitative results.
 
 | Metric | Value |
-|------|-------|
+|--------|-------|
 | Best Validation Accuracy | 60.39% |
 | Best Epoch | 2 |
 | Training Accuracy at Best Epoch | 56.48% |
 | Validation Loss at Best Epoch | 1.1730 |
 
-
 Raw outputs saved in:
 ```text
 resnet50_original_dataset.pth
 ```
-
 ---
 
 ### Observations
@@ -86,6 +80,11 @@ resnet50_original_dataset.pth
 - OriginalDataset is relatively small and imbalanced.
 - ModerateDemented class had very few samples, likely affecting results.
 - This experiment provides a realistic baseline for comparison with the augmented dataset.
+
+---
+
+### Version Control
+- Tag: `exp_02`
 
 ---
 

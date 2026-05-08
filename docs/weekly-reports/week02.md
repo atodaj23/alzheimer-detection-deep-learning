@@ -22,3 +22,7 @@
 - Update `train.py` into a full training script.
 - Train the first model and record accuracy/loss results.
 - Document experiment results in `experiment-log.md`.
+
+### Updates
+- Fixed a bug in `test_preprocessing.py`: incorrect function name (`get_dataloader` → `get_dataloaders`) 
+  and missing return value unpacking. Detected using `pytest` in week 4.

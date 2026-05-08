@@ -45,3 +45,6 @@
 - Create a balanced subset of augmented data for faster experimentation.
 - Train the model on augmented data and compare results with exp_02 baseline.
 - Analyze performance improvement due to increased data size and balance.
+
+### Version Control
+- Tag: `exp_02` — baseline model on OriginalDataset

@@ -48,5 +48,6 @@
 - Remove subset limitation if hardware allows, or increase subset size further.
 - Compare exp_02, exp_03, and exp_04 results in detail.
 - Add additional evaluation metrics (precision, recall, confusion matrix).
-- Begin integration of Grad-CAM for model interpretability.
-- Start preparing figures and visualizations for final thesis report.
+
+### Version Control
+- Tag: `exp_03` — augmented subset training

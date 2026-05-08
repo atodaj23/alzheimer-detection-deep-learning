@@ -92,6 +92,18 @@ resnet50_augmented_full.pth
 
 ---
 
+### Changes from exp_03
+- use_subset: False (full dataset, ~40,000 images)
+- Class weights reintroduced due to slight class imbalance in full dataset
+- Hardware: GPU (vast.ai) instead of CPU
+
+---
+
+### Version Control
+- Tag: `exp_03`
+
+---
+
 ### Decision
 - The marginal improvement from full dataset training suggests the frozen backbone
   is a limiting factor. Next experiment (exp_05) will explore unfreezing deeper
@@ -100,13 +112,6 @@ resnet50_augmented_full.pth
 - Will also add precision, recall, F1-score and confusion matrix to evaluation
   from exp_05 onwards.
 - Will switch to stratified train/validation split from exp_05 onwards.
-
----
-
-### Changes from exp_03
-- use_subset: False (full dataset, ~40,000 images)
-- Class weights reintroduced due to slight class imbalance in full dataset
-- Hardware: GPU (vast.ai) instead of CPU
 
 ---
 

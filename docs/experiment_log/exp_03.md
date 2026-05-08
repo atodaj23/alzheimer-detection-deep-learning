@@ -91,6 +91,13 @@ resnet50_augmented_subset.pth
 
 ---
 
+### Changes from exp_02
+- Dataset: OriginalDataset → AugmentedAlzheimerDataset
+- use_subset: True (3000 images per class, 12,000 total)
+- Loss Function: CrossEntropyLoss (no class weights — balanced subset)
+
+---
+
 ### Decision
 - Keep as intermediate experiment for evaluating augmented data behavior
 - Use results to justify full augmented dataset training in exp_04

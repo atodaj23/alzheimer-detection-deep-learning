@@ -71,6 +71,12 @@ N/A (no files generated in exp_01)
 
 ---
 
+### Update (2026-05-09)
+- Fixed test file: function name corrected to `get_dataloaders`, return values unpacked properly.
+- Test now passes with `python -m pytest tests/test_preprocessing.py`.
+
+---
+
 ### Relation to Paper
 - [ ] Included in paper
 - [ ] Used for ablation

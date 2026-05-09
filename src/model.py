@@ -1,22 +1,26 @@
 import torch.nn as nn
 from torchvision import models
 
-def get_model(num_classes=4, fine_tune=False):
+def get_model(num_classes=4, fine_tune=False, deep_fine_tune=False):
     """
     Builds a ResNet-50 model adapted for Alzheimer's disease classification.
     Transfer learning strategy:
     - Pretrained ImageNet weights are loaded to leverage learned visual features.
-    - All backbone layers are frozen to prevent overfitting on limited medical data.
-    - Only the final fully connected layer is replaced and trained from scratch,
-      mapping ResNet-50 features to 4 Alzheimer stages:
+    - All backbone layers are frozen by default to prevent overfitting.
+    - fine_tune=True: unfreezes layer4 (last residual block) only.
+    - deep_fine_tune=True: unfreezes both layer3 and layer4 for deeper
+      domain-specific adaptation. Requires a lower learning rate to avoid
+      destroying pretrained weights.
+    Class mapping:
         0: MildDemented
         1: ModerateDemented
         2: NonDemented
         3: VeryMildDemented
     Args:
         num_classes (int): Number of output classes. Default is 4.
-        fine_tune (bool): If True, unfreezes the last residual block (layer4)
-                          to allow domain-specific feature learning. Default is False.
+        fine_tune (bool): If True, unfreezes layer4 only. Default is False.
+        deep_fine_tune (bool): If True, unfreezes layer3 and layer4.
+                               Overrides fine_tune. Default is False.
     Returns:
         model (nn.Module): Modified ResNet-50 ready for training.
     """
@@ -26,9 +30,15 @@ def get_model(num_classes=4, fine_tune=False):
     for param in model.parameters():
         param.requires_grad = False
 
-    if fine_tune:
-        # Unfreeze layer4 (last residual block) for domain-specific fine-tuning
-        # A lower learning rate must be used to avoid destroying pretrained weights
+    if deep_fine_tune:
+        # Unfreeze layer3 and layer4 for deeper domain-specific fine-tuning
+        # A very low learning rate must be used to preserve pretrained features
+        for param in model.layer3.parameters():
+            param.requires_grad = True
+        for param in model.layer4.parameters():
+            param.requires_grad = True
+    elif fine_tune:
+        # Unfreeze layer4 only
         for param in model.layer4.parameters():
             param.requires_grad = True
 

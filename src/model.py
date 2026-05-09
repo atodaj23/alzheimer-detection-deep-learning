@@ -4,7 +4,6 @@ from torchvision import models
 def get_model(num_classes=4, fine_tune=False):
     """
     Builds a ResNet-50 model adapted for Alzheimer's disease classification.
-
     Transfer learning strategy:
     - Pretrained ImageNet weights are loaded to leverage learned visual features.
     - All backbone layers are frozen to prevent overfitting on limited medical data.
@@ -14,12 +13,10 @@ def get_model(num_classes=4, fine_tune=False):
         1: ModerateDemented
         2: NonDemented
         3: VeryMildDemented
-
     Args:
         num_classes (int): Number of output classes. Default is 4.
         fine_tune (bool): If True, unfreezes the last residual block (layer4)
                           to allow domain-specific feature learning. Default is False.
-
     Returns:
         model (nn.Module): Modified ResNet-50 ready for training.
     """

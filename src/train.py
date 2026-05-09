@@ -27,7 +27,6 @@ def calculate_class_weights(dataset, device):
 
     return class_weights, class_counts
 
-
 def train_model():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Using device:", device)
@@ -138,7 +137,6 @@ def train_model():
 
     print("Confusion Matrix:")
     print(confusion_matrix(all_labels, all_preds))
-
 
 if __name__ == "__main__":
     train_model()

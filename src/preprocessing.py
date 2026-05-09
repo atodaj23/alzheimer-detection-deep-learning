@@ -15,7 +15,6 @@ def get_transform():
         )
     ])
 
-
 def create_balanced_subset(dataset, samples_per_class=1000):
     class_indices = defaultdict(list)
 

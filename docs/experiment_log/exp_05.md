@@ -124,11 +124,6 @@ resnet50_exp05.pth
 
 ---
 
-### Version Control
-- Tag: `exp_05`
-
----
-
 ### Changes from exp_04
 - Fine-tuning: layer4 unfrozen (previously fully frozen backbone)
 - Learning rate: reduced to 0.0001 for layer4, 0.001 for fc (differential rates)
@@ -137,6 +132,11 @@ resnet50_exp05.pth
 - DataLoader: added num_workers=4, pin_memory=True for faster GPU loading
 - Added per-class metrics: precision, recall, F1-score, confusion matrix
 - Save path: resnet50_exp05.pth
+
+---
+
+### Version Control
+- Tag: `exp_05`
 
 ---
 

@@ -1,13 +1,14 @@
 import torch.nn as nn
 from torchvision import models
 
+
 def get_model(num_classes=4, fine_tune=False, deep_fine_tune=False):
     """
     Builds a ResNet-50 model adapted for Alzheimer's disease classification.
     Transfer learning strategy:
     - Pretrained ImageNet weights are loaded to leverage learned visual features.
     - All backbone layers are frozen by default to prevent overfitting.
-    - fine_tune=True: unfreezes layer4 (last residual block) only.
+    - fine_tune=True: unfreezes layer4 only.
     - deep_fine_tune=True: unfreezes both layer3 and layer4 for deeper
       domain-specific adaptation. Requires a lower learning rate to avoid
       destroying pretrained weights.
@@ -26,23 +27,24 @@ def get_model(num_classes=4, fine_tune=False, deep_fine_tune=False):
     """
     model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
 
-    # Freeze all pretrained layers
+    # freeze all pretrained layers
     for param in model.parameters():
         param.requires_grad = False
 
     if deep_fine_tune:
-        # Unfreeze layer3 and layer4 for deeper domain-specific fine-tuning
-        # A very low learning rate must be used to preserve pretrained features
+        # unfreeze layer3 and layer4 for deeper domain-specific fine-tuning
         for param in model.layer3.parameters():
             param.requires_grad = True
         for param in model.layer4.parameters():
             param.requires_grad = True
     elif fine_tune:
-        # Unfreeze layer4 only
         for param in model.layer4.parameters():
             param.requires_grad = True
 
-    # Replace final layer with a classifier for num_classes outputs
-    model.fc = nn.Linear(model.fc.in_features, num_classes)
-
+    # replace final layer with dropout + linear classifier
+    # dropout (0.4) added for regularization to reduce overfitting
+    model.fc = nn.Sequential(
+        nn.Dropout(0.4),
+        nn.Linear(model.fc.in_features, num_classes)
+    )
     return model

@@ -1,24 +1,21 @@
-# --- Config ---
-DATA_PATH = "data/AugmentedAlzheimerDataset"
-NUM_EPOCHS = 20
-LEARNING_RATE = 0.00005   # lower lr for layer3 and layer4 to preserve pretrained features
-BATCH_SIZE = 32
-SAVE_PATH_ACC = "resnet50_exp06_best_acc.pth"
-SAVE_PATH_RECALL = "resnet50_exp06_best_vmd_recall.pth"
-USE_SUBSET = False
-DEEP_FINE_TUNE = True
-
-# VeryMildDemented class index 
-VMD_CLASS_INDEX = 3
-
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from sklearn.metrics import classification_report, confusion_matrix
 
-from preprocessing import get_dataloaders
+from preprocessing import get_dataloaders, get_original_val_test_loaders
 from model import get_model
 
+# --- Config ---
+AUGMENTED_DATA_PATH = "data/AugmentedAlzheimerDataset"
+ORIGINAL_DATA_PATH = "data/OriginalDataset"
+NUM_EPOCHS = 20
+BATCH_SIZE = 32
+SAVE_PATH_ACC = "resnet50_exp07_best_acc.pth"
+SAVE_PATH_RECALL = "resnet50_exp07_best_vmd_recall.pth"
+USE_SUBSET = False
+DEEP_FINE_TUNE = True
+VMD_CLASS_INDEX = 3
 
 def calculate_class_weights(dataset, device):
     targets = [label for _, label in dataset.samples]
@@ -29,15 +26,14 @@ def calculate_class_weights(dataset, device):
 
     class_weights = total_samples / (num_classes * class_counts.float())
 
-    # Conservative boost for VeryMildDemented (index 3) to improve recall
-    # for the most clinically critical early-stage class.
+    # conservative boost for VeryMildDemented to improve early-stage recall
     class_weights[VMD_CLASS_INDEX] *= 1.25
 
     class_weights = class_weights.to(device)
     return class_weights, class_counts
 
-
 def compute_vmd_recall(all_labels, all_preds, vmd_index):
+    # computes recall specifically for the VeryMildDemented class.
     true_positives = sum(
         1 for true, pred in zip(all_labels, all_preds)
         if true == vmd_index and pred == vmd_index
@@ -46,39 +42,88 @@ def compute_vmd_recall(all_labels, all_preds, vmd_index):
 
     if actual_positives == 0:
         return 0.0
-
     return true_positives / actual_positives
+
+def evaluate(model, loader, criterion, device, class_names, set_name="Validation"):
+
+    # evaluates the model on a given dataloader
+    model.eval()
+
+    total_loss = 0.0
+    correct = 0
+    total = 0
+    all_preds = []
+    all_labels = []
+
+    with torch.no_grad():
+        for images, labels in loader:
+            images = images.to(device)
+            labels = labels.to(device)
+
+            outputs = model(images)
+            loss = criterion(outputs, labels)
+            total_loss += loss.item()
+            _, predicted = torch.max(outputs, 1)
+            total += labels.size(0)
+            correct += (predicted == labels).sum().item()
+
+            all_preds.extend(predicted.cpu().numpy())
+            all_labels.extend(labels.cpu().numpy())
+
+    accuracy = 100 * correct / total
+    avg_loss = total_loss / len(loader)
+    vmd_recall = compute_vmd_recall(all_labels, all_preds, VMD_CLASS_INDEX)
+
+    print(f"\n{set_name} Results:")
+    print(f"  Loss: {avg_loss:.4f} | Accuracy: {accuracy:.2f}% | VMD Recall: {vmd_recall:.4f}")
+    print(f"\n  Classification Report:")
+    print(classification_report(all_labels, all_preds, target_names=class_names))
+    print(f"  Confusion Matrix:")
+    print(confusion_matrix(all_labels, all_preds))
+    return avg_loss, accuracy, vmd_recall, all_preds, all_labels
 
 def train_model():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Using device:", device)
 
-    train_loader, val_loader, full_dataset = get_dataloaders(
-        path=DATA_PATH,
+    # training data: full augmented dataset
+    train_loader, _, aug_full_dataset = get_dataloaders(
+        path=AUGMENTED_DATA_PATH,
         batch_size=BATCH_SIZE,
         train_split=0.8,
         use_subset=USE_SUBSET
     )
 
-    print("Class order:", full_dataset.class_to_idx)
+    print("Augmented dataset class order:", aug_full_dataset.class_to_idx)
 
-    class_weights, class_counts = calculate_class_weights(full_dataset, device)
-    print("Full dataset class counts:", class_counts.tolist())
-    print("Class weights (with VeryMildDemented boosted):", class_weights.tolist())
+    # validation and test data: original dataset only
+    # val: used for checkpoint selection
+    # test: used only once after training for final evaluation
+    val_loader, test_loader, orig_full_dataset = get_original_val_test_loaders(
+        path=ORIGINAL_DATA_PATH,
+        batch_size=BATCH_SIZE
+    )
+    class_names = orig_full_dataset.classes
+
+    # class weights computed from augmented dataset distribution
+    class_weights, class_counts = calculate_class_weights(aug_full_dataset, device)
+    print("Augmented dataset class counts:", class_counts.tolist())
+    print("Class weights (VMD boosted 1.25x):", class_weights.tolist())
 
     model = get_model(num_classes=4, deep_fine_tune=DEEP_FINE_TUNE)
     model = model.to(device)
 
     criterion = nn.CrossEntropyLoss(weight=class_weights)
 
-    # Differential learning rates:
-    # layer3 and layer4 use very low lr to gently fine-tune pretrained weights
-    # fc uses higher lr as it is randomly initialized and needs to learn faster
+    # differential learning rates with weight decay for regularization:
+    # layer3 and layer4: very low lr to preserve pretrained features
+    # fc: higher lr since it is newly initialized
+    # weight_decay applied globally to all parameter groups
     optimizer = optim.Adam([
-        {"params": model.layer3.parameters(), "lr": LEARNING_RATE},
-        {"params": model.layer4.parameters(), "lr": LEARNING_RATE},
-        {"params": model.fc.parameters(), "lr": 0.001}
-    ])
+        {"params": model.layer3.parameters(), "lr": 1e-5},
+        {"params": model.layer4.parameters(), "lr": 1e-5},
+        {"params": model.fc.parameters(), "lr": 1e-3}
+    ], weight_decay=1e-4)
 
     best_val_acc = 0.0
     best_vmd_recall = 0.0
@@ -95,7 +140,6 @@ def train_model():
         for images, labels in train_loader:
             images = images.to(device)
             labels = labels.to(device)
-
             optimizer.zero_grad()
             outputs = model(images)
             loss = criterion(outputs, labels)
@@ -110,13 +154,13 @@ def train_model():
         train_epoch_loss = train_loss / len(train_loader)
         train_accuracy = 100 * train_correct / train_total
 
+        # evaluate on validation set (original dataset)
         model.eval()
-
+        val_preds = []
+        val_labels_list = []
         val_loss = 0.0
         val_correct = 0
         val_total = 0
-        all_preds = []
-        all_labels = []
 
         with torch.no_grad():
             for images, labels in val_loader:
@@ -130,13 +174,12 @@ def train_model():
                 _, predicted = torch.max(outputs, 1)
                 val_total += labels.size(0)
                 val_correct += (predicted == labels).sum().item()
-
-                all_preds.extend(predicted.cpu().numpy())
-                all_labels.extend(labels.cpu().numpy())
+                val_preds.extend(predicted.cpu().numpy())
+                val_labels_list.extend(labels.cpu().numpy())
 
         val_epoch_loss = val_loss / len(val_loader)
         val_accuracy = 100 * val_correct / val_total
-        vmd_recall = compute_vmd_recall(all_labels, all_preds, VMD_CLASS_INDEX)
+        vmd_recall = compute_vmd_recall(val_labels_list, val_preds, VMD_CLASS_INDEX)
 
         print(
             f"Epoch [{epoch + 1}/{NUM_EPOCHS}] "
@@ -147,14 +190,14 @@ def train_model():
             f"VMD Recall: {vmd_recall:.4f}"
         )
 
-        # Save best model by overall validation accuracy
+        # save best model by overall validation accuracy
         if val_accuracy > best_val_acc:
             best_val_acc = val_accuracy
             best_acc_epoch = epoch + 1
             torch.save(model.state_dict(), SAVE_PATH_ACC)
             print(f"  -> Best accuracy model saved at epoch {best_acc_epoch} ({best_val_acc:.2f}%)")
 
-        # Save best model by VeryMildDemented recall
+        # save best model by VeryMildDemented recall
         if vmd_recall > best_vmd_recall:
             best_vmd_recall = vmd_recall
             best_recall_epoch = epoch + 1
@@ -165,15 +208,22 @@ def train_model():
     print(f"Best validation accuracy: {best_val_acc:.2f}% at epoch {best_acc_epoch}")
     print(f"Best VeryMildDemented recall: {best_vmd_recall:.4f} at epoch {best_recall_epoch}")
 
-    print("\nClassification Report (last epoch):")
-    print(classification_report(
-        all_labels,
-        all_preds,
-        target_names=full_dataset.classes
-    ))
+    # test set is evaluated only once after training is complete
+    print("\n" + "="*60)
+    print("FINAL TEST SET EVALUATION (OriginalDataset - unseen data)")
+    print("="*60)
 
-    print("Confusion Matrix (last epoch):")
-    print(confusion_matrix(all_labels, all_preds))
+    # evaluate best accuracy model on test set
+    print("\n[1] Best Accuracy Model (epoch {})".format(best_acc_epoch))
+    model.load_state_dict(torch.load(SAVE_PATH_ACC))
+    evaluate(model, test_loader, criterion, device, class_names,
+             set_name="Test Set - Best Accuracy Model")
+
+    # evaluate best VMD recall model on test set
+    print("\n[2] Best VMD Recall Model (epoch {})".format(best_recall_epoch))
+    model.load_state_dict(torch.load(SAVE_PATH_RECALL))
+    evaluate(model, test_loader, criterion, device, class_names,
+             set_name="Test Set - Best VMD Recall Model")
 
 if __name__ == "__main__":
     train_model()

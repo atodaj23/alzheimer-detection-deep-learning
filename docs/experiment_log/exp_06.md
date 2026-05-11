@@ -2,7 +2,7 @@
 `exp_06`
 
 ### Date
-2026-05-10
+2026-05-11
 
 ### Objective
 Improve classification performance for the VeryMildDemented class by unfreezing
@@ -85,7 +85,6 @@ N/A
 | Epoch | 20 | 19 |
 | Validation Accuracy | 98.18% | 97.23% |
 | VeryMildDemented Recall | 0.9559 | 0.9939 |
-| Save Path | resnet50_exp06_best_acc.pth | resnet50_exp06_best_vmd_recall.pth |
 
 #### Per-class Results (last epoch)
 
@@ -95,7 +94,7 @@ N/A
 | ModerateDemented | 1.00 | 1.00 | 1.00 | 1293 |
 | NonDemented | 0.97 | 0.98 | 0.97 | 1920 |
 | VeryMildDemented | 0.98 | 0.96 | 0.97 | 1792 |
-| **Macro avg** | **0.98** | **0.98** | **0.98** | **6797** |
+| Macro avg | 0.98 | 0.98 | 0.98 | 6797 |
 
 #### Confusion Matrix (last epoch)
 
@@ -162,7 +161,7 @@ resnet50_exp06_best_vmd_recall.pth
 
 ### Decision
 - The best VMD recall model (epoch 19, recall = 0.9939) is selected as the
-  primary model for this thesis, as the clinical objective prioritizes
+  primary model for this thesis until now, as the clinical objective prioritizes
   minimizing missed early-stage diagnoses.
 - The best accuracy model (epoch 20, 98.18%) is retained for comparison.
 - For exp_07, the following improvements will address the limitations above:

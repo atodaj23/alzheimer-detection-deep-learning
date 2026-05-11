@@ -100,7 +100,7 @@ resnet50_augmented_full.pth
 ---
 
 ### Version Control
-- Tag: `exp_03`
+- Tag: `exp_04`
 
 ---
 

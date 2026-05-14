@@ -17,7 +17,7 @@ def get_train_transform():
         transforms.Grayscale(num_output_channels=3),
         transforms.Resize((224, 224)),
         transforms.RandomHorizontalFlip(p=0.5),
-        transforms.RandomRotation(degrees=10),
+        transforms.RandomRotation(degrees=5),
         transforms.RandomAffine(
             degrees=0,
             translate=(0.05, 0.05),

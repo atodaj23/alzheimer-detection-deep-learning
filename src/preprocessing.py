@@ -4,7 +4,6 @@ from sklearn.model_selection import train_test_split
 import torch
 from collections import defaultdict
 
-
 def get_train_transform():
     """
     Training transform with medically reasonable augmentation.
@@ -18,7 +17,7 @@ def get_train_transform():
         transforms.Grayscale(num_output_channels=3),
         transforms.Resize((224, 224)),
         transforms.RandomHorizontalFlip(p=0.5),
-        transforms.RandomRotation(degrees=5),
+        transforms.RandomRotation(degrees=10),
         transforms.RandomAffine(
             degrees=0,
             translate=(0.05, 0.05),
@@ -31,13 +30,7 @@ def get_train_transform():
         )
     ])
 
-
 def get_eval_transform():
-    """
-    Deterministic evaluation transform.
-    Applied to validation and test sets only.
-    No augmentation to ensure consistent and reproducible evaluation.
-    """
     return transforms.Compose([
         transforms.Grayscale(num_output_channels=3),
         transforms.Resize((224, 224)),
@@ -47,7 +40,6 @@ def get_eval_transform():
             [0.229, 0.224, 0.225]
         )
     ])
-
 
 def create_balanced_subset(dataset, samples_per_class=1000):
     class_indices = defaultdict(list)
@@ -62,9 +54,7 @@ def create_balanced_subset(dataset, samples_per_class=1000):
 
     return Subset(dataset, selected_indices)
 
-
 def get_dataloaders(path, batch_size=32, train_split=0.8, use_subset=False, samples_per_class=1000):
-    # Load dataset twice with different transforms
     train_dataset_full = datasets.ImageFolder(
         root=path,
         transform=get_train_transform()
@@ -73,7 +63,6 @@ def get_dataloaders(path, batch_size=32, train_split=0.8, use_subset=False, samp
         root=path,
         transform=get_eval_transform()
     )
-
     if use_subset:
         train_dataset_full = create_balanced_subset(
             train_dataset_full,
@@ -84,7 +73,6 @@ def get_dataloaders(path, batch_size=32, train_split=0.8, use_subset=False, samp
             samples_per_class=samples_per_class
         )
 
-    # get labels for stratification
     if hasattr(train_dataset_full, 'samples'):
         targets = [label for _, label in train_dataset_full.samples]
     else:
@@ -93,17 +81,14 @@ def get_dataloaders(path, batch_size=32, train_split=0.8, use_subset=False, samp
 
     indices = list(range(len(targets)))
 
-    # stratified split — same indices applied to both transform versions
     train_indices, val_indices = train_test_split(
         indices,
         test_size=1 - train_split,
         stratify=targets,
-        random_state=42
+        random_state=123   # verification run — changed from 42
     )
 
-    # train subset uses augmented transform
     train_dataset = Subset(train_dataset_full, train_indices)
-    # Val subset uses eval transform
     val_dataset = Subset(eval_dataset_full, val_indices)
 
     train_loader = DataLoader(
@@ -122,7 +107,6 @@ def get_dataloaders(path, batch_size=32, train_split=0.8, use_subset=False, samp
         pin_memory=True
     )
 
-    # return the eval version of the full dataset for class weights
     return train_loader, val_loader, eval_dataset_full
 
 
@@ -139,8 +123,11 @@ def get_original_val_test_loaders(path, batch_size=32):
         indices,
         test_size=0.5,
         stratify=targets,
-        random_state=42
+        random_state=123   # verification run — changed from 42
     )
+    # verify no overlap between val and test
+    overlap = len(set(val_indices).intersection(set(test_indices)))
+    print(f"Val/test overlap check: {overlap} (must be 0)")
 
     val_dataset = Subset(full_dataset, val_indices)
     test_dataset = Subset(full_dataset, test_indices)
@@ -160,7 +147,6 @@ def get_original_val_test_loaders(path, batch_size=32):
         num_workers=4,
         pin_memory=True
     )
-
     print(f"Original dataset: {len(full_dataset)} total images")
     print(f"Val set: {len(val_dataset)} images | Test set: {len(test_dataset)} images")
 

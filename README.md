@@ -94,6 +94,7 @@ graduation-project/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── requirements.txt
 │
 ├── docs/
 │   ├── proposal.md
@@ -103,24 +104,32 @@ graduation-project/
 │   │   ├── week01.md
 │   │   ├── week02.md
 │   │   └── ...
+│   ├── experiment_log/
+│   │   ├── experiment_log.md
+│   │   ├── exp_01.md
+│   │   └── ...
 │   └── final-report.md
 │
+├── results/
+│   ├── figures/
+│   ├── gradcam/
+│
 ├── src/
-│   └── (project source code here)
+│   ├── preprocessing.py
+│   ├── model.py
+│   ├── train.py
+│   ├── generate_figures.py
+│   └── gradcam.py
 │
 ├── tests/
-│   └── (unit/integration tests)
-│
-├── data/ (optional)
-│   └── (datasets if needed)
+│   └── test_preprocessing.py
 │
 ├── presentation/
 │   └── final-presentation.pptx
 │
 └── .github/
     ├── ISSUE_TEMPLATE/
-    │   ├── weekly-report.md
-    │   └── bug-report.md
-    └── workflows/
-        └── ci.yml
+        ├── weekly-report.md
+        └── bug-report.md
+
 ```

@@ -62,7 +62,7 @@ Each experiment is:
 | exp_06 | Deep fine-tuning layer3+layer4 |
 | exp_07 | Clean evaluation - train on augmented, val/test on original |
 | exp_08 | Scheduler (ReduceLROnPlateau) and early stopping |
-| exp_09 | Training-only augmentation with clean evaluation: 98.69% test accuracy |
+| exp_09 | Training-only augmentation with clean evaluation: 98.25% test accuracy |
 
 ---
 
@@ -100,9 +100,9 @@ Results are stored in:
 - `results/figures/` — training curves, confusion matrices, summary chart
 - `results/gradcam/` — Grad-CAM heatmaps for all four classes
 
-Best result (exp_09):
-- Test Accuracy: **98.69%**
-- VeryMildDemented Recall: **98.57%**
+Best result (exp_09_verify):
+- Test Accuracy: **98.25%**
+- VeryMildDemented Recall: **96.52%**
 
 ---
 ## Status

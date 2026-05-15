@@ -6,7 +6,7 @@
 - Configured the model to:
   - Load pretrained ImageNet weights.
   - Freeze all convolutional backbone layers to prevent overfitting.
-  - Replace the final fully connected layer with a 4-class classifier for Alzheimer stage prediction.
+  - Replace the final fully connected layer with a 4-class classifier for MRI classification.
 - Updated `preprocessing.py` to extend the pipeline from exp_01:
   - Introduced train/validation split (80/20) using `random_split`.
   - Ensured reproducibility using a fixed random seed.
@@ -25,13 +25,13 @@
   - Best Epoch: **2**
 - Analyzed training behavior:
   - Observed that earlier versions without validation produced misleading high accuracy (~98%), indicating overfitting on training data.
-  - Confirmed that validation-based evaluation provides realistic performance estimates.
+  - Confirmed that using a validation set gives more realistic performance results.
 - Updated experiment log with a detailed description of exp_02.
 - Committed all changes to GitHub and created a tag (`exp_02`) to preserve this version as the official baseline.
 
 ### Problems faced
 - Initial model training produced unrealistically high accuracy due to evaluation on training data only, requiring correction by introducing a validation split.
-- Training was slow on CPU with ResNet-50, requiring careful monitoring and limiting epochs to 5.
+- Training was slow on CPU with ResNet-50, requiring shorter experiments and limiting training to 5 epochs.
 - Handling class imbalance required careful implementation to avoid bias toward majority classes.
 - Ensuring correct data flow between preprocessing, model, and training scripts required debugging of imports and module structure.
 

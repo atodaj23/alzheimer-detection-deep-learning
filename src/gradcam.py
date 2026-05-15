@@ -1,9 +1,9 @@
 # Config 
-MODEL_PATH = "resnet50_exp09_best_acc.pth"
+MODEL_PATH = "resnet50_exp09_verify_best_acc.pth"
 ORIGINAL_DATA_PATH = "data/OriginalDataset"
 OUTPUT_DIR = "results/gradcam"
 NUM_CLASSES = 4
-RANDOM_STATE = 42
+RANDOM_STATE = 123
 
 import os
 import numpy as np
@@ -88,7 +88,7 @@ def main():
         transform=get_eval_transform()
     )
 
-    # Use same test split as exp_09
+    # Use same test split as exp_09_verify
     targets = [label for _, label in full_dataset.samples]
     indices = list(range(len(full_dataset)))
 

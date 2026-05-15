@@ -3,12 +3,13 @@
 ### What I did
 - Defined the project topic: Early Alzheimer’s detection using MRI scans and deep learning  
 - Conducted initial research on Alzheimer’s disease and MRI-based diagnosis
-- Reviewed existing literature on deep learning applications in medical imaging, with an emphasis on Convolutional Neural Networks (CNNs) and transfer learning approaches
+- Reviewed literature on deep learning methods for medical imaging, especially CNN and transfer learning approaches.
 - Explored commonly used pretrained architectures (such as ResNet, VGG16, EfficientNet) and evaluated their suitability for medical datasets
-- Wrote first draft of the project proposal  
+- Wrote first draft of the project proposal
+- Compared dataset options from Kaggle and ADNI/OASIS.
 
 ### Problems faced
-- Uncertainty about dataset availability (ADNI access or hospital data)  
+- Uncertainty about dataset availability (ADNI access)  
 
 ### Plan for next week
 - Final revision of proposal  

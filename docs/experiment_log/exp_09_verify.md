@@ -5,9 +5,7 @@
 2026-05-15
 
 ### Objective
-Verify that the results of exp_09 are not dependent on a favorable
-random split and that no data leakage exists between validation and
-test sets.
+Verify that the results of exp_09 are not dependent on a favorable random split and that no data leakage exists between validation and test sets.
 
 ---
 
@@ -37,16 +35,15 @@ Identical to exp_09 with one change:
 
 ---
 
-### Conclusion
-Results are consistent across both random seeds, remaining above 98%
-test accuracy with zero val/test overlap in both cases. This confirms
-that exp_09 results are genuine and not the product of a favorable
-split or data leakage.
+### Observations
+- Minor differences between the two exp_09 runs are expected due to different train/validation/test splits and stochastic training behavior.
+- Although accuracy decreased slightly from 98.69% to 98.25%, the overall performance trend remained consistent across both runs.
+- Results are consistent across both random seeds, remaining above 98% test accuracy with zero val/test overlap in both cases. This strongly suggests that exp_09 results are robust and not caused by favorable data splitting or leakage.
 
 ---
 
 ### Version Control
-- - Tag: `exp_09_verify`
+- Tag: `exp_09_verify`
 
 ---
 

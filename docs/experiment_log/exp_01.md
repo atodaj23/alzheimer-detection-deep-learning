@@ -5,7 +5,7 @@
 2026-04-18
 
 ### Objective
-Verify that MRI dataset is correctly loaded and preprocessed using PyTorch DataLoader.
+Verify that the MRI dataset can be loaded and preprocessed correctly using PyTorch DataLoader.
 
 This experiment tests whether:
 - Images are correctly resized to 224×224
@@ -39,7 +39,7 @@ N/A (preprocessing-only experiment)
 
 ### Metrics Used
 - Data shape correctness (qualitative validation)
-- Pipeline execution success (no runtime errors)
+- Successful pipeline execution without runtime errors
 
 ---
 

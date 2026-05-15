@@ -5,19 +5,12 @@
 2026-05-15
 
 ### Objective
-Evaluate whether applying medically reasonable training-only augmentation
-on top of the pre-augmented dataset improves generalization to unseen
-original MRI images. All other configuration parameters are kept identical
-to exp_07 to isolate the effect of the additional augmentation transforms.
+Evaluate whether applying medically reasonable training-only augmentation on top of the pre-augmented dataset improves generalization to unseen original MRI images. All other configuration parameters are kept identical to exp_07 to isolate the effect of the additional augmentation transforms.
 
 This experiment tests whether:
-- RandomHorizontalFlip, RandomRotation, and RandomAffine applied during
-  training reduce overfitting to the synthetic patterns of the augmented
-  dataset
-- The model learns more invariant features that transfer better to the
-  original dataset distribution
-- Test accuracy and VeryMildDemented recall on unseen original data improve
-  compared to exp_07
+- RandomHorizontalFlip, RandomRotation, and RandomAffine applied during training reduce overfitting to the synthetic patterns of the augmented dataset
+- The model learns more invariant features that transfer better to the original dataset distribution
+- Test accuracy and VeryMildDemented recall on unseen original data improve compared to exp_07.
 
 ---
 
@@ -58,9 +51,7 @@ These transforms are medically reasonable for MRI data:
 - RandomRotation (5°): simulates small scan positioning variation
 - RandomAffine: simulates minor patient movement during acquisition
 
-Note: these transforms are applied on top of the pre-augmented Kaggle
-dataset. This means the model sees randomly varied versions of already
-augmented images each epoch, increasing effective training diversity.
+Note: these transforms are applied on top of the pre-augmented Kaggle dataset. This means the model sees randomly varied versions of already augmented images each epoch, increasing effective training diversity.
 
 ---
 
@@ -140,22 +131,13 @@ resnet50_exp09_best_vmd_recall.pth
 ---
 
 ### Observations
-- Training augmentation produced a dramatic improvement over exp_07:
-  test accuracy improved from 94.62% to 98.69% on the same unseen
-  original dataset.
-- The improvement is explained by the domain gap between the augmented
-  training dataset and the original test dataset. Without additional
-  augmentation, the model learned the specific synthetic patterns of the
-  Kaggle dataset. Adding random transforms forced the model to learn more
-  invariant features that generalize better to original MRI images.
-- MildDemented achieved perfect classification (448/448) in the best
-  accuracy model - all cases correctly identified.
-- ModerateDemented achieved perfect classification in both checkpoints.
-- The main remaining confusion is between NonDemented and VeryMildDemented,
-  consistent with all previous experiments and with clinical difficulty
-  at this boundary.
-- Training accuracy (97-99%) and test accuracy (98.69%) are very close,
-  indicating good generalization with minimal overfitting.
+- Training augmentation produced a significant improvement over exp_07.
+- The improvement is explained by the domain gap between the augmented training dataset and the original test dataset. Without additional augmentation, the model learned the specific synthetic patterns of the Kaggle dataset. Adding random transforms encouraged the model to learn more invariant features that generalize better to original MRI images.
+- MildDemented achieved near-perfect classification (448/448) in the best accuracy model - all cases correctly identified.
+- ModerateDemented also achieved near-perfect classification in both checkpoints.
+- The main remaining confusion is between NonDemented and VeryMildDemented, consistent with all previous experiments and with clinical difficulty at this boundary.
+- Training accuracy (97-99%) and test accuracy (98.69%) are very close, indicating good generalization with minimal overfitting.
+- Because the Kaggle training dataset is already pre-augmented, it is difficult to isolate how much improvement comes from the additional online augmentation alone.
 
 ---
 
@@ -172,8 +154,7 @@ resnet50_exp09_best_vmd_recall.pth
 
 ### Decision
 - exp_09 produces the strongest and most honest results of all experiments.
-- The best accuracy model (test acc 98.69%, VMD recall 0.9857) is the
-  strongest overall result in this thesis.
+- The best accuracy model (test acc 98.69%, VMD recall 0.9857) is the strongest overall result in this thesis.
 
 ---
 

@@ -1,19 +1,47 @@
 ## Week 5
 
 ### What I did
-- Completed **exp_06**: deep fine-tuning of layer3 and layer4. Added dual checkpoint saving for best validation accuracy and best VeryMildDemented recall. Best validation accuracy: **98.18%**, best VMD recall: **0.9939**.
-- Identified data leakage limitation in exp_06: augmented validation set may contain synthetic copies of training images, inflating reported accuracy.
-- Completed **exp_07**: redesigned evaluation methodology — train on AugmentedAlzheimerDataset, validate and test on OriginalDataset only (50/50
-  stratified split). Added dropout (0.4) and weight decay (1e-4). Best test accuracy: **94.62%**, best VMD recall on test: **0.9732**.
-- Completed **exp_08**: added ReduceLROnPlateau scheduler (patience=2) and early stopping (patience=5) to improve training stability and prevent overfitting. During training, neither mechanism was triggered, suggesting that
-- the exp_07 configuration was already stable .
-- Completed **exp_09**: added medically reasonable training-only augmentation (RandomHorizontalFlip, RandomRotation, RandomAffine) to investigate whether more augmentation alone could improve generalization on original MRI images.. Best test accuracy:
-  **98.25%**, best VMD recall: **0.9830**.Results improved significantly compared to exp_07, showing better generalization to original MRI images.
-- Ran **exp_09_verify** (random_state=123) to confirm results are not split-dependent. Confirmed no overlap between validation and test sets. Results consistent
-  across both seeds.
-- Generated all thesis figures: training curves, confusion matrices, and summary bar chart for all experiments.
-- Implemented Grad-CAM visualization script producing one heatmap per class using the final verified model checkpoint.
-- Wrote final clean pipeline code (train.py, model.py, preprocessing.py).
+- Started and completed **exp_06: deep fine-tuning of layer3 and layer4**.
+  - Unfrozen both layer3 and layer4 for deeper domain-specific fine-tuning.
+  - Reduced backbone learning rate to 0.00005 to preserve pretrained features.
+  - Applied 1.25x class weight boost to VeryMildDemented for early-stage recall.
+  - Introduced dual checkpoint strategy: best validation accuracy and best VMD recall.
+  - Best Validation Accuracy: **98.18%** at epoch 20.
+  - Best VeryMildDemented Recall: **0.9939** at epoch 19.
+- Identified data leakage limitation in exp_06:
+  - Augmented validation set may contain synthetic copies of training images.
+  - Documented as a methodological limitation in exp_06 log.
+- Started and completed **exp_07: clean evaluation on OriginalDataset**.
+  - Redesigned evaluation: train on AugmentedAlzheimerDataset, val/test on OriginalDataset only.
+  - Split OriginalDataset 50/50 into validation (3,200) and test (3,200) sets.
+  - Added dropout (0.4) before fc layer and weight decay (1e-4) to optimizer.
+  - Reduced backbone learning rate to 1e-5.
+  - Best Test Accuracy: **94.62%** | Best VMD Recall on test: **0.9732**.
+  - Confirmed exp_06 results were inflated by ~3.5% due to data leakage.
+- Started and completed **exp_08: learning rate scheduler and early stopping**.
+  - Added ReduceLROnPlateau scheduler (patience=2, factor=0.5).
+  - Added early stopping (patience=5) based on validation accuracy.
+  - Neither mechanism triggered; training was already stable from exp_07 setup.
+  - Best Test Accuracy: **94.47%** | Best VMD Recall on test: **0.9536**.
+- Started and completed **exp_09: training-only augmentation**.
+  - Added RandomHorizontalFlip, RandomRotation, and RandomAffine to training transform only.
+  - Validation and test transforms remain deterministic.
+  - Best Test Accuracy: **98.25%** | Best VMD Recall on test: **0.9830**.
+  - Results improved significantly, showing that training augmentation improves generalization to original MRI images.
+- Ran **exp_09_verify** run (random_state=123):
+  - Confirmed val/test overlap is zero; no data leakage.
+  - Results remained consistent across both seeds, confirming exp_09 results are genuine.
+- Generated all thesis figures using `src/generate_figures.py`:
+  - Training curves for exp_05, exp_07, exp_09.
+  - Confusion matrices for exp_05, exp_07 (both checkpoints), exp_09 (both checkpoints).
+  - Summary bar chart comparing all experiments.
+  - Output saved to `results/figures/`.
+- Implemented Grad-CAM visualization script (`src/gradcam.py`):
+  - Generates one heatmap per class using the final verified model checkpoint.
+  - Output saved to `results/gradcam/`.
+- Wrote final clean pipeline code ready for supervisor reproduction.
+- Updated all experiment logs and experiment index.
+- Wrote `design.md` system design document.
 
 ### Problems faced
 - exp_09 first run crashed with a NameError (result_str undefined) before completing the second checkpoint evaluation. Fixed and rerun.

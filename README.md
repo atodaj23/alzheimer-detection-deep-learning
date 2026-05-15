@@ -2,29 +2,33 @@
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=23518937&assignment_repo_type=AssignmentRepo)
 
 # Early Alzheimer’s Disease Detection from MRI Scans Using Deep Learning
-Student: Anxhela Todaj
+**Student:** Anxhela Todaj  
+**Bachelor Thesis Project**  
+**Department of Computer Engineering**  
+**Epoka University**
 
 
 This project focuses on the early detection of Alzheimer’s disease using MRI brain scans and deep learning techniques.  
-A transfer learning approach will be used, where pretrained convolutional neural networks (such as ResNet or EfficientNet) are fine-tuned to classify MRI scans into different cognitive stages (Cognitively Normal, Mild Cognitive Impairment, and Alzheimer’s Disease).
+A transfer learning approach is used, where a pretrained ResNet-50 convolutional neural network is fine-tuned to classify MRI scans into four cognitive stages: Non Demented, Very Mild Demented, Mild Demented, and Moderate Demented.
 
-The goal of this project is to develop an automated, reliable, and interpretable system that can support early diagnosis of Alzheimer’s disease.
+The project places particular emphasis on improving recall for the Very Mild Demented class, as early-stage detection is the most clinically critical objective.
 
 ---
 
 ## Research Objective
 
 - Develop a deep learning model for Alzheimer’s classification using MRI scans  
-- Apply transfer learning with pretrained CNN architectures  
-- Preprocess MRI data (normalization, resizing, slice extraction)  
-- Evaluate model performance using standard classification metrics  
+- Apply transfer learning with a pretrained ResNet-50 architecture
+- Preprocess MRI data (grayscale conversion, resizing, normalization, augmentation)  
+- Evaluate model performance using accuracy, precision, recall, F1-score, and confusion matrix
+- Prioritize VeryMildDemented recall as the primary clinical metric 
 - Improve interpretability using Grad-CAM visualizations  
 
 **Research Question:**  
 Can transfer learning models accurately detect early-stage Alzheimer’s disease from MRI scans?
 
 **Hypothesis:**  
-A pretrained deep learning model fine-tuned on MRI data can achieve reliable classification performance for Alzheimer’s disease detection, even with limited medical imaging data.
+A pretrained ResNet-50 model fine-tuned on MRI data with progressive fine-tuning and clinically motivated loss weighting may achieve reliable classification performance for Alzheimer's disease detection, with particular emphasis on early-stage recall.
 
 ---
 
@@ -32,59 +36,80 @@ A pretrained deep learning model fine-tuned on MRI data can achieve reliable cla
 ### Timeline
 | Date | Task | Output |
 |------|------|--------|
-| April 13–17 | Problem definition, dataset research, proposal writing | `docs/proposal.md` |
-| April 20–24 | Requirements analysis, dataset selection | `docs/requirements.md` |
-| April 27 – May 01 | System design, model architecture planning | `docs/design.md` |
-| May 04 – May 15 | Model implementation (transfer learning) | Code in `src/` |
-| May 18 – May 22 | Experiments, evaluation, tuning | `docs/experiment_log.md` |
-| May 25 – May 29 | Final report writing, results visualization | `docs/final-report.md` |
-| June 01 – June 05 | Model improvements, additional experiments | Final experiment logs |
-| June 08 – June 12 | Final report polishing, formatting | Finalized report |
-| June 13 – June 15 | Presentation preparation & final submission | Presentation & submission |
+| April 13–19 | Problem definition, dataset research, proposal writing | `docs/proposal.md` |
+| April 20–26 | Requirements analysis, dataset selection, preprocessing pipeline (exp_01) | `docs/requirements.md`, `src/`, `docs/experiment_log/` |
+| April 27 – May 03 | Baseline training on original dataset (exp_02) | `src/`, `docs/experiment_log/` |
+| May 04 – May 10 | augmented dataset training, fine-tuning layer4 (exp_03-exp_05) | `src/`, `docs/experiment_log/`, `requirements.txt` |
+| May 11 – May 17 | Deep fine-tuning, clean evaluation, training augmentation (exp_06-exp_09), figures, Grad-CAM, system design | `src/`, `docs/experiment_log/`, `results/`, `docs/design.md` |
+| May 18 – May 25 | Final report writing, presentation | `docs/final-report.md`, `presentation/` |
+
 ---
 
 ## Experiments
 
-Each experiment must be:
-- Reproducible
-- Config-driven
-- Logged in `docs/experiment_log.md`
+Each experiment is:
+- Reproducible with a fixed random seed
+- Logged in `docs/experiment_log/`
+- Version-controlled with a Git tag
 
-Example:
-- exp_01: baseline transfer learning model  
-- exp_02: fine-tuned model with augmentation  
+| ID | Description |
+|----|-------------|
+| exp_01 | Preprocessing validation |
+| exp_02 | Baseline transfer learning on OriginalDataset |
+| exp_03 | Training on balanced subset of AugmentedDataset |
+| exp_04 | Training on full AugmentedDataset |
+| exp_05 | Fine-tuning layer4 |
+| exp_06 | Deep fine-tuning layer3+layer4 |
+| exp_07 | Clean evaluation - train on augmented, val/test on original |
+| exp_08 | Scheduler (ReduceLROnPlateau) and early stopping |
+| exp_09 | Training-only augmentation with clean evaluation: 98.69% test accuracy |
 
 ---
 
 ## Running the Code
-Install dependencies.
+Install dependencies:
 
-
-```bash
+```
 pip install -r requirements.txt
-python src/experiments/exp_01_baseline.py
-````
+```
 
-Or via Docker.
+Train the model:
+```
+python src/train.py
+```
 
+Generate figures:
+```
+python src/generate_figures.py
+```
+
+Generate Grad-CAM visualizations:
+```
+python src/gradcam.py
+```
+
+Run tests:
+```
+python -m pytest tests/test_preprocessing.py
+```
 ---
 
 ## Results
 
 Results are stored in:
+- `results/figures/` — training curves, confusion matrices, summary chart
+- `results/gradcam/` — Grad-CAM heatmaps for all four classes
 
-* `results/tables`
-* `results/figures`
-
-Only final results appear in the paper.
+Best result (exp_09):
+- Test Accuracy: **98.69%**
+- VeryMildDemented Recall: **98.57%**
 
 ---
-
 ## Status
 
-* [ ] Baseline completed
-* [ ] Experiments completed
-* [ ] Paper draft started
+* [x] Baseline completed
+* [x] Experiments completed
+* [x] Paper draft started
 
 ## Repository Framework
 
@@ -97,6 +122,7 @@ graduation-project/
 ├── requirements.txt
 │
 ├── docs/
+│   ├── Readme.md
 │   ├── proposal.md
 │   ├── requirements.md
 │   ├── design.md
@@ -128,8 +154,6 @@ graduation-project/
 │   └── final-presentation.pptx
 │
 └── .github/
-    ├── ISSUE_TEMPLATE/
-        ├── weekly-report.md
-        └── bug-report.md
+    └──  ISSUE_TEMPLATE/
 
 ```

@@ -39,6 +39,7 @@ Identical to exp_09 with one change:
 - Minor differences between the two exp_09 runs are expected due to different train/validation/test splits and stochastic training behavior.
 - Although accuracy decreased slightly from 98.69% to 98.25%, the overall performance trend remained consistent across both runs.
 - Results are consistent across both random seeds, remaining above 98% test accuracy with zero val/test overlap in both cases. This strongly suggests that exp_09 results are robust and not caused by favorable data splitting or leakage.
+- The results will be used as final for the thesis, on figures and Grad-CAM visualizations.
 
 ---
 
@@ -48,6 +49,6 @@ Identical to exp_09 with one change:
 ---
 
 ### Relation to Paper
-- [ ] Included in paper
-- [ ] Used for ablation
+- [x] Included in paper
+- [x] Used for ablation
 - [x] Background only

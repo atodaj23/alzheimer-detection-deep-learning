@@ -5,17 +5,12 @@
 2026-05-14
 
 ### Objective
-Address the data leakage limitation identified in exp_06 by using the
-AugmentedAlzheimerDataset exclusively for training and the OriginalDataset
-exclusively for validation and testing. This produces a clean, honest evaluation
-on unseen data.
+Address the data leakage limitation identified in exp_06 by using the AugmentedAlzheimerDataset exclusively for training and the OriginalDataset exclusively for validation and testing. This produces a clean, honest evaluation on unseen data.
 This experiment tests whether:
-- Training on augmented data and evaluating on original data produces honest
-  and generalizable performance estimates
+- Training on augmented data and evaluating on original data produces honest and generalizable performance estimates
 - Dropout (0.4) and weight decay (1e-4) reduce the train/validation gap
 - A separate held-out test set provides a reliable final performance estimate
-- The VeryMildDemented recall tradeoff between the two checkpoints is
-  meaningful and clinically interpretable on unseen data
+- The VeryMildDemented recall tradeoff between the two checkpoints is meaningful and clinically interpretable on unseen data
 
 ---
 
@@ -146,31 +141,17 @@ resnet50_exp07_best_vmd_recall.pth
 ---
 
 ### Observations
-- The clean train/test split confirms that exp_06 results were inflated by
-  data leakage. Accuracy dropped from 98.18% (exp_06) to
-  94.62% (exp_07), consistent with the predicted 5-8%
-  inflation discussed in exp_06 limitations.
-- The gap between validation accuracy (94.94%) and test accuracy (94.62%)
-  is only 0.32%, confirming that the validation set was not overfitted and
-  that the model generalizes well to unseen data.
-- The train/test gap (99.75% train vs 94.62% test) is approximately 5%,
-  which is reasonable given the domain shift between augmented training
-  images and original test images.
+- The clean train/test split confirms that exp_06 results were inflated by data leakage. Accuracy dropped from 98.18% (exp_06) to 94.62% (exp_07), consistent with the predicted 5-8% inflation discussed in exp_06 limitations.
+- The gap between validation accuracy (94.94%) and test accuracy (94.62%) is only 0.32%, confirming that the validation set was not overfitted and that the model generalizes well to unseen data.
+- The train/test gap (99.75% train vs 94.62% test) is approximately 5%, which is reasonable given the domain shift between augmented training images and original test images.
 - The two checkpoint tradeoff is clinically interpretable on unseen data:
   - Best accuracy model: 94.62% overall, VMD recall = 0.9286 (80 missed)
   - Best VMD recall model: 93.56% overall, VMD recall = 0.9732 (30 missed)
-  - The VMD recall model misses 50 fewer early-stage patients at the cost
-    of 1.06% overall accuracy — a meaningful clinical improvement.
-- The VMD recall model reduces VMD precision to 0.87, meaning more
-  NonDemented patients are incorrectly flagged as VeryMildDemented.
-  While undesirable, false positives are less harmful clinically than
-  false negatives in an early detection context.
-- ModerateDemented achieved near-perfect classification in both
-  models, confirming that advanced stages remain visually distinct.
-- The main confusion remains between NonDemented and VeryMildDemented,
-  which is consistent with clinical difficulty in distinguishing these stages.
-- The FutureWarning from torch.load will be fixed in the
-  next code update by adding weights_only=True.
+  - The VMD recall model misses 50 fewer early-stage patients at the cost of 1.06% overall accuracy — a meaningful clinical improvement.
+- The VMD recall model reduces VMD precision to 0.87, meaning more NonDemented patients are incorrectly flagged as VeryMildDemented. While still undesirable, false positives are clinically less dangerous than missed early-stage diagnoses.
+- ModerateDemented achieved near-perfect classification in both models, confirming that advanced stages remain visually distinct.
+- The main confusion remains between NonDemented and VeryMildDemented, which is consistent with clinical difficulty in distinguishing these stages.
+- The FutureWarning from torch.load will be fixed in the next code update by adding weights_only=True.
 
 ---
 
@@ -190,16 +171,11 @@ resnet50_exp07_best_vmd_recall.pth
 ---
 
 ### Decision
-- The best VMD recall model (epoch 20, test recall = 0.9732) is selected
-  for this thesis, as minimizing missed early-stage diagnoses is the
-  core clinical objective.
-- The best accuracy model (epoch 17, test accuracy = 94.62%) is retained
-  for comparison and ablation analysis.
-- exp_07 produces the most honest and generalizable results of all
-  experiments conducted on ResNet-50.
+- The best VMD recall model (epoch 20, test recall = 0.9732) is selected for this thesis, as minimizing missed early-stage diagnoses is the core clinical objective.
+- The best accuracy model (epoch 17, test accuracy = 94.62%) is retained for comparison and ablation analysis.
+- exp_07 produces the most honest and generalizable results of all experiments conducted on ResNet-50.
 - Fix torch.load FutureWarning in next code update.
-- For exp_08: add early stopping and learning rate scheduler to improve
-  training stability and prevent unnecessary epochs.
+- For exp_08: add early stopping and learning rate scheduler to improve training stability and prevent unnecessary epochs.
 
 ---
 

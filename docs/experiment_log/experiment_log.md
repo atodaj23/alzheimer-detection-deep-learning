@@ -1,11 +1,5 @@
-# Experiment Log
 
-This document is the **single source of truth** for all experiments conducted
-in this project.
-
----
-
-## Experiment Index
+## Experiment Log Index
 
 | ID | Date | Description | Status | Related Code |
 |----|------|-------------|--------|--------------|
@@ -15,5 +9,9 @@ in this project.
 | exp_04 | 2026-05-09 | Transfer learning experiment on full AugmentedAlzheimerDataset (~40,000 images) | completed | src/preprocessing.py, src/model.py, src/train.py |
 | exp_05 | 2026-05-09 | Fine-tuning layer4 of ResNet-50 with differential learning rates, stratified split, and per-class metrics | completed | src/preprocessing.py, src/model.py, src/train.py |
 | exp_06 | 2026-05-11 | Deep fine-tuning layer3+layer4, VMD recall tracking, dual model checkpoints | completed | src/preprocessing.py, src/model.py, src/train.py |
+| exp_07 | 2026-05-14 | Clean evaluation on OriginalDataset, dropout, weight decay | completed | src/preprocessing.py, src/model.py, src/train.py |
+| exp_08 | 2026-05-14 | ReduceLROnPlateau scheduler and early stopping added | completed | src/preprocessing.py, src/model.py, src/train.py |
+| exp_09 | 2026-05-15 | Training-only augmentation (RandomFlip, RandomRotation, RandomAffine) | completed | src/preprocessing.py, src/model.py, src/train.py |
+| exp_09_verify | 2026-05-15 | Verification run with random_state=123 to confirm exp_09 results | completed | src/preprocessing.py, src/model.py, src/train.py |
 
 ---

@@ -26,8 +26,8 @@
 - Finalize all documentation and repository structure.
 
 ### Version Control
-- Tag: `exp_06` — deep fine-tuning layer3+layer4
-- Tag: `exp_07` — clean evaluation on original dataset
-- Tag: `exp_08` — scheduler and early stopping
-- Tag: `exp_09` — training augmentation
-- Tag: `exp_09_verify` — verification of exp_09
+- Tag: `exp_06` - deep fine-tuning layer3+layer4
+- Tag: `exp_07` - clean evaluation on original dataset
+- Tag: `exp_08` - scheduler and early stopping
+- Tag: `exp_09` - training augmentation
+- Tag: `exp_09_verify` - verification of exp_09

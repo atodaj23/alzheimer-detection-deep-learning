@@ -61,5 +61,7 @@ Dropout(0.4) → Linear(2048 → 4)
 | torchvision ≥0.15.0 | Pretrained models and transforms |
 | scikit-learn ≥1.3.0 | Data splitting and metrics |
 | matplotlib ≥3.7.0 | Figures and visualizations |
+| numpy ≥1.24.0 | Array operations and data manipulation |
+| Pillow ≥10.0.0 | Image loading and processing |
 | pytest ≥9.0.0 | Unit testing |
 | Git | Version control and experiment tagging |

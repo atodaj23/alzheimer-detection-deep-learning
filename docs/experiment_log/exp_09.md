@@ -153,8 +153,8 @@ resnet50_exp09_best_vmd_recall.pth
 ---
 
 ### Decision
-- exp_09 produces the strongest and most honest results of all experiments.
 - The best accuracy model (test acc 98.69%, VMD recall 0.9857) is the strongest overall result in this thesis.
+- Perform a verification run for this experiment to confirm that the results are not caused by data leakage or a favorable train/test split.
 
 ---
 

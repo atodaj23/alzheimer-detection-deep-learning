@@ -2,7 +2,7 @@
 
 ### What I did
 - Decided on the "Augmented Alzheimer MRI Dataset" from Kaggle.
-- Completed the preprocessing pipeline for the Alzheimer MRI dataset (original).
+- Implemented the initial preprocessing pipeline for the original Alzheimer MRI dataset.
 - Implemented image loading using PyTorch `ImageFolder` and `DataLoader`.
 - Applied preprocessing steps: grayscale conversion, resize to 224×224, tensor conversion, and normalization.
 - Verified that batches were loaded correctly with shape `(32, 3, 224, 224)`.
@@ -12,6 +12,7 @@
 
 ### Problems faced
 - Import path issues between `src/` and `tests/`.
+- Initial confusion regarding grayscale MRI handling with pretrained RGB ResNet-50 input requirements.
 - Git configuration problems (username/email not set).
 - Push conflicts between local repository and GitHub remote version.
 

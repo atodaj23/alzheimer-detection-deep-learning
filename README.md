@@ -62,7 +62,8 @@ Each experiment is:
 | exp_06 | Deep fine-tuning layer3+layer4 |
 | exp_07 | Clean evaluation - train on augmented, val/test on original |
 | exp_08 | Scheduler (ReduceLROnPlateau) and early stopping |
-| exp_09 | Training-only augmentation with clean evaluation: 98.25% test accuracy |
+| exp_09 | Training-only augmentation with test set evaluation |
+| exp_09_verify | Verification run (seed=123) of exp_09 final model: 98.25% test accuracy |
 
 ---
 

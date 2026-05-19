@@ -80,7 +80,7 @@ def evaluate(model, loader, criterion, device, class_names, set_name="Validation
     print(f"  Confusion Matrix:")
     print(confusion_matrix(all_labels, all_preds))
 
-    return avg_loss, accuracy, vmd_recall, all_preds, all_labels, result_str
+    return avg_loss, accuracy, vmd_recall, all_preds, all_labels
 
 def train_model():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

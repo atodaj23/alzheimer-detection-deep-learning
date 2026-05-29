@@ -3,8 +3,8 @@ AUGMENTED_DATA_PATH = "data/AugmentedAlzheimerDataset"
 ORIGINAL_DATA_PATH = "data/OriginalDataset"
 NUM_EPOCHS = 20
 BATCH_SIZE = 32
-SAVE_PATH_ACC = "resnet50_exp09_best_acc.pth"
-SAVE_PATH_RECALL = "resnet50_exp09_best_vmd_recall.pth"
+SAVE_PATH_ACC = "resnet50_final_best_acc.pth"
+SAVE_PATH_RECALL = "resnet50_final_best_vmd_recall.pth"
 USE_SUBSET = False
 DEEP_FINE_TUNE = True
 VMD_CLASS_INDEX = 3
@@ -16,7 +16,6 @@ from sklearn.metrics import classification_report, confusion_matrix
 
 from preprocessing import get_dataloaders, get_original_val_test_loaders
 from model import get_model
-
 
 def calculate_class_weights(dataset, device):
     targets = [label for _, label in dataset.samples]
@@ -47,6 +46,7 @@ def compute_vmd_recall(all_labels, all_preds, vmd_index):
 
 def evaluate(model, loader, criterion, device, class_names, set_name="Validation"):
     model.eval()
+
     total_loss = 0.0
     correct = 0
     total = 0
@@ -86,7 +86,6 @@ def train_model():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Using device:", device)
 
-    # training data: full augmented dataset with training augmentation
     train_loader, _, aug_full_dataset = get_dataloaders(
         path=AUGMENTED_DATA_PATH,
         batch_size=BATCH_SIZE,
@@ -95,14 +94,12 @@ def train_model():
     )
     print("Augmented dataset class order:", aug_full_dataset.class_to_idx)
 
-    # validation and test data: original dataset with eval transform only
     val_loader, test_loader, orig_full_dataset = get_original_val_test_loaders(
         path=ORIGINAL_DATA_PATH,
         batch_size=BATCH_SIZE
     )
     class_names = orig_full_dataset.classes
 
-    # class weights computed from augmented dataset distribution
     class_weights, class_counts = calculate_class_weights(aug_full_dataset, device)
     print("Augmented dataset class counts:", class_counts.tolist())
     print("Class weights (VMD boosted 1.25x):", class_weights.tolist())
@@ -112,7 +109,6 @@ def train_model():
 
     criterion = nn.CrossEntropyLoss(weight=class_weights)
 
-    # differential learning rates with weight decay 
     optimizer = optim.Adam([
         {"params": model.layer3.parameters(), "lr": 1e-5},
         {"params": model.layer4.parameters(), "lr": 1e-5},
@@ -149,7 +145,6 @@ def train_model():
         train_epoch_loss = train_loss / len(train_loader)
         train_accuracy = 100 * train_correct / train_total
 
-        # evaluate on validation set (original dataset, eval transform)
         model.eval()
         val_preds = []
         val_labels_list = []
@@ -176,7 +171,7 @@ def train_model():
         val_accuracy = 100 * val_correct / val_total
         vmd_recall = compute_vmd_recall(val_labels_list, val_preds, VMD_CLASS_INDEX)
 
-        line = (
+        print(
             f"Epoch [{epoch + 1}/{NUM_EPOCHS}] "
             f"Train Loss: {train_epoch_loss:.4f} "
             f"Train Acc: {train_accuracy:.2f}% "
@@ -184,13 +179,13 @@ def train_model():
             f"Val Acc: {val_accuracy:.2f}% "
             f"VMD Recall: {vmd_recall:.4f}"
         )
-        # save best model by overall validation accuracy
+
         if val_accuracy > best_val_acc:
             best_val_acc = val_accuracy
             best_acc_epoch = epoch + 1
             torch.save(model.state_dict(), SAVE_PATH_ACC)
             print(f"  -> Best accuracy model saved at epoch {best_acc_epoch} ({best_val_acc:.2f}%)")
-        # save best model by VeryMildDemented recall
+
         if vmd_recall > best_vmd_recall:
             best_vmd_recall = vmd_recall
             best_recall_epoch = epoch + 1
@@ -201,20 +196,17 @@ def train_model():
     print(f"Best validation accuracy: {best_val_acc:.2f}% at epoch {best_acc_epoch}")
     print(f"Best VeryMildDemented recall: {best_vmd_recall:.4f} at epoch {best_recall_epoch}")
 
-    # final test set evaluation
-    print("Final test evaluation (OriginalDataset - unseen data)")
+    print("Final test set evaluation (OriginalDataset - held-out test set)")
 
-    # evaluate best accuracy model on test set
     print(f"\n[1] Best Accuracy Model (epoch {best_acc_epoch})")
     model.load_state_dict(torch.load(SAVE_PATH_ACC, weights_only=True))
     evaluate(model, test_loader, criterion, device, class_names,
              set_name="Test Set - Best Accuracy Model")
- 
-    # evaluate best VMD recall model on test set
+
     print(f"\n[2] Best VMD Recall Model (epoch {best_recall_epoch})")
     model.load_state_dict(torch.load(SAVE_PATH_RECALL, weights_only=True))
     evaluate(model, test_loader, criterion, device, class_names,
              set_name="Test Set - Best VMD Recall Model")
- 
+
 if __name__ == "__main__":
     train_model()

@@ -60,7 +60,7 @@ Each report follows this structure:
 
 ---
 
-## final-report.md
+## final-report.pdf
 This is the final thesis document that summarizes the entire project:
 - Introduction  
 - Methodology  

@@ -71,7 +71,7 @@ exp09 = {
     ])
 }
 
-def plot_confusion_matrix(cm, title, filename, normalize=True):
+def plot_confusion_matrix(cm, title, filename, normalize=False):
     if normalize:
         cm_display = cm.astype(float) / cm.sum(axis=1, keepdims=True)
         fmt = ".2f"
@@ -96,9 +96,13 @@ def plot_confusion_matrix(cm, title, filename, normalize=True):
     for i in range(cm_display.shape[0]):
         for j in range(cm_display.shape[1]):
             val = cm_display[i, j]
-            text = f"{val:{fmt}}" if normalize else f"{val}\n({cm[i,j]/cm.sum(axis=1)[i]:.2f})"
-            ax.text(j, i, f"{val:{fmt}}", ha="center", va="center",
-                    color="white" if val > thresh else "black", fontsize=10)
+            ax.text(
+                j, i, str(int(val)),
+                ha="center",
+                va="center",
+                color="white" if val > thresh else "black",
+                fontsize=10
+        )
 
     ax.set_title(title, fontsize=12, pad=12)
     plt.tight_layout()

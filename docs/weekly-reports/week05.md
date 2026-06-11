@@ -26,10 +26,11 @@
 - Started and completed **exp_09: training-only augmentation**.
   - Added RandomHorizontalFlip, RandomRotation, and RandomAffine to training transform only.
   - Validation and test transforms remain deterministic.
-  - Best Test Accuracy: **98.25%** | Best VMD Recall on test: **0.9830**.
+  - Best Accuracy Model: Test Accuracy: **98.69%** | Best VMD Recall on test: **0.9857**.
   - Results improved significantly, showing that training augmentation improves generalization to original MRI images.
 - Ran **exp_09_verify** run (random_state=123):
   - Confirmed val/test overlap is zero; no data leakage.
+  - Best VMD Recall Model: Test Accuracy: **98.06%** | Best VMD Recall on test: **0.9830**.
   - Results remained consistent across both seeds, confirming exp_09 results are genuine.
 - Generated all thesis figures using `src/generate_figures.py`:
   - Training curves for exp_05, exp_07, exp_09.

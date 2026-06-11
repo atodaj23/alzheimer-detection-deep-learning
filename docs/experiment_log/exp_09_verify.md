@@ -26,13 +26,84 @@ Identical to exp_09 with one change:
 
 ### Results
 
-| Metric | exp_09 (seed=42) | exp_09_verify (seed=123) |
-|--------|-----------------|--------------------------|
-| Val/test overlap | 0 | 0 |
-| Best test accuracy | 98.69% | 98.06% |
-| VMD Recall (acc model) | 0.9857 | 0.9652 |
-| VMD Recall (recall model) | 0.9920 | 0.9830 |
+#### Validation Results
 
+| Metric              | Best Accuracy Model | Best VMD Recall Model |
+| ------------------- | ------------------- | --------------------- |
+| Epoch               | 19                  | 20                    |
+| Validation Accuracy | 98.78%              | 98.34%                |
+| VMD Recall (val)    | 0.9804              | 0.9929                |
+
+---
+
+#### Test Set Results
+
+| Metric                     | Best Accuracy Model | Best VMD Recall Model |
+| -------------------------- | ------------------- | --------------------- |
+| Epoch                      | 19                  | 20                    |
+| Test Loss                  | 0.0506              | 0.0469                |
+| Test Accuracy              | 98.25%              | 98.06%                |
+| VeryMildDemented Recall    | 0.9652              | 0.9830                |
+| VeryMildDemented Precision | 0.99                | 0.96                  |
+| VeryMildDemented F1-score  | 0.98                | 0.97                  |
+| Macro F1-score             | 0.99                | 0.99                  |
+
+---
+
+#### Per-class Results — Best Accuracy Model (test set)
+
+| Class            | Precision | Recall | F1-score | Support |
+| ---------------- | --------- | ------ | -------- | ------- |
+| MildDemented     | 0.99      | 1.00   | 0.99     | 448     |
+| ModerateDemented | 1.00      | 1.00   | 1.00     | 32      |
+| NonDemented      | 0.98      | 0.99   | 0.98     | 1,600   |
+| VeryMildDemented | 0.99      | 0.97   | 0.98     | 1,120   |
+| Macro avg        | 0.99      | 0.99   | 0.99     | 3,200   |
+| Weighted avg     | 0.98      | 0.98   | 0.98     | 3,200   |
+
+---
+
+#### Confusion Matrix — Best Accuracy Model (test set)
+
+| Actual \ Predicted | MildDemented | ModerateDemented | NonDemented | VeryMildDemented |
+| ------------------ | ------------ | ---------------- | ----------- | ---------------- |
+| MildDemented       | 446          | 0                | 0           | 2                |
+| ModerateDemented   | 0            | 32               | 0           | 0                |
+| NonDemented        | 1            | 0                | 1,585       | 14               |
+| VeryMildDemented   | 2            | 0                | 37          | 1,081            |
+
+---
+
+#### Per-class Results — Best VMD Recall Model (test set)
+
+| Class            | Precision | Recall | F1-score | Support |
+| ---------------- | --------- | ------ | -------- | ------- |
+| MildDemented     | 0.99      | 0.98   | 0.99     | 448     |
+| ModerateDemented | 1.00      | 1.00   | 1.00     | 32      |
+| NonDemented      | 0.99      | 0.98   | 0.98     | 1,600   |
+| VeryMildDemented | 0.96      | 0.98   | 0.97     | 1,120   |
+| Macro avg        | 0.99      | 0.99   | 0.99     | 3,200   |
+| Weighted avg     | 0.98      | 0.98   | 0.98     | 3,200   |
+
+---
+
+#### Confusion Matrix — Best VMD Recall Model (test set)
+
+| Actual \ Predicted | MildDemented | ModerateDemented | NonDemented | VeryMildDemented |
+| ------------------ | ------------ | ---------------- | ----------- | ---------------- |
+| MildDemented       | 441          | 0                | 1           | 6                |
+| ModerateDemented   | 0            | 32               | 0           | 0                |
+| NonDemented        | 1            | 0                | 1,564       | 35               |
+| VeryMildDemented   | 5            | 0                | 14          | 1,101            |
+
+---
+
+#### Raw Outputs Saved
+
+```
+resnet50_exp09_verify_best_acc.pth
+resnet50_exp09_verify_best_vmd_recall.pth
+```
 ---
 
 ### Observations

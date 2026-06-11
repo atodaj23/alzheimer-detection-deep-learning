@@ -29,7 +29,7 @@ Identical to exp_09 with one change:
 | Metric | exp_09 (seed=42) | exp_09_verify (seed=123) |
 |--------|-----------------|--------------------------|
 | Val/test overlap | 0 | 0 |
-| Best test accuracy | 98.69% | 98.25% |
+| Best test accuracy | 98.69% | 98.06% |
 | VMD Recall (acc model) | 0.9857 | 0.9652 |
 | VMD Recall (recall model) | 0.9920 | 0.9830 |
 
@@ -37,7 +37,7 @@ Identical to exp_09 with one change:
 
 ### Observations
 - Minor differences between the two exp_09 runs are expected due to different train/validation/test splits and stochastic training behavior.
-- Although accuracy decreased slightly from 98.69% to 98.25%, the overall performance trend remained consistent across both runs.
+- Although accuracy decreased slightly from 98.69% to 98.06%, the overall performance trend remained consistent across both runs.
 - Results are consistent across both random seeds, remaining above 98% test accuracy with zero val/test overlap in both cases. This strongly suggests that exp_09 results are robust and not caused by favorable data splitting or leakage.
 - The results will be used as final for the thesis, on figures and Grad-CAM visualizations.
 

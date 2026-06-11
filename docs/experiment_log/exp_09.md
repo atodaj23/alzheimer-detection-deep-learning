@@ -153,8 +153,7 @@ resnet50_exp09_best_vmd_recall.pth
 ---
 
 ### Decision
-- The best accuracy model (test acc 98.69%, VMD recall 0.9857) produced the strongest initial performance in this thesis.
-- - A verification run is required to confirm that the results are not caused by data leakage or a favorable train/test split.
+- A verification run is required to confirm that the results are not caused by data leakage or a favorable train/test split.
 
 ---
 

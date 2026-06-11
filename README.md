@@ -99,8 +99,8 @@ Results are stored in:
 - `results/gradcam/` — Grad-CAM heatmaps for all four classes
 
 Best result (exp_09_verify):
-- Test Accuracy: **98.25%**
-- VeryMildDemented Recall: **96.52%**
+- Test Accuracy: **98.06%**
+- VeryMildDemented Recall: **98.30%**
 
 ---
 ## Status
@@ -132,11 +132,13 @@ graduation-project/
 │   │   ├── experiment_log.md
 │   │   ├── exp_01.md
 │   │   └── ...
-│   └── final-report.pdf
+│   ├── final-report/
+│       ├── final-report.pdf
+│       └── final-report.docx
 │
 ├── results/
 │   ├── figures/
-│   ├── gradcam/
+│   └── gradcam/
 │
 ├── src/
 │   ├── preprocessing.py
